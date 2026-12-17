@@ -1,0 +1,8 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><title>Dr.Atlas – obrázky pro FB</title>
+<style>body{font:16px system-ui;background:#152b3d;color:#fff;padding:20px}button{display:block;margin:8px 0;padding:12px 18px;font-size:16px}img{height:60px;vertical-align:middle;margin-left:10px}</style>
+<h1>Kopírovat obrázek do schránky</h1><div id="l"></div><p id="s"></p>
+<script>
+const files=['DrAtlas-cover-v2.png',...[1,2,3,4,5,6,7,8].map(i=>'shot-'+i+'.png')];
+const l=document.getElementById('l');
+for(const f of files){const b=document.createElement('button');b.id='b-'+f.replace('.png','');b.textContent='Kopírovat '+f;b.onclick=async()=>{try{const blob=await (await fetch(f)).blob();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);document.getElementById('s').textContent='OK '+f+' '+blob.size;}catch(e){document.getElementById('s').textContent='ERR '+e.message}};l.appendChild(b);}
+</script></html>
